@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>注册-喵喵记账本</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="login-body">
+<div class="login-box">
+    <h1 class="title">账号注册</h1>
+    <form th:action="@{/doRegister}" method="post">
+        <div class="form-item">
+            <label>用户名</label>
+            <input type="text" name="username" required>
+        </div>
+        <div class="form-item">
+            <label>密码</label>
+            <input type="password" name="password" required>
+        </div>
+        <p th:text="${msg}" class="err-msg"></p>
+        <button type="submit" class="login-btn">注册</button>
+        <div class="link-box">
+            <a th:href="@{/login}">返回登录</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

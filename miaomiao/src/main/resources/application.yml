@@ -1,0 +1,17 @@
+server:
+  port: 8080
+spring:
+  #数据库
+  datasource:
+    url: jdbc:mysql://localhost:3306/meow_db?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root #改为你的mysql账号
+    password: xy0329 #改为你的mysql密码
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  #thymeleaf关闭缓存
+  thymeleaf:
+    cache: false
+    prefix: classpath:/templates/
+    suffix: .html
+  #session超时
+  session:
+    timeout: 30m

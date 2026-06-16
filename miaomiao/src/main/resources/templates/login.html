@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>喵喵记账本</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="login-body">
+<div class="login-box">
+    <div class="cat-head">🐱</div>
+    <h1 class="title">喵喵记账本</h1>
+    <p class="sub-title">和小猫一起管理零花钱</p>
+    <form th:action="@{/doLogin}" method="post">
+        <div class="form-item">
+            <label>用户名</label>
+            <input type="text" name="username" value="小明" required>
+        </div>
+        <div class="form-item">
+            <label>密码</label>
+            <input type="password" name="password" value="123456" required>
+        </div>
+        <p th:text="${msg}" class="err-msg"></p>
+        <button type="submit" class="login-btn">🐾 开始记账</button>
+        <div class="link-box">
+            <a th:href="@{/register}">注册账号</a>
+            <span>|</span>
+            <a href="#">忘记密码?</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>交易记录查询</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="header">
+    <span class="logo">喵喵记账本</span>
+    <div class="header-nav">
+        <a th:href="@{/index}">返回首页</a>
+        <a th:href="@{/userCenter}">个人中心</a>
+        <a th:href="@{/forum}">喵喵论坛</a>
+        <a th:href="@{/calendar}">收支日历</a>
+        <a th:href="@{/logout}">退出</a>
+    </div>
+</div>
+<div class="container">
+    <div class="card full-card">
+        <h3>🔍 交易记录查询</h3>
+        <table class="bill-table">
+            <thead>
+            <tr>
+                <th>类型</th>
+                <th>类别</th>
+                <th>金额</th>
+                <th>备注</th>
+                <th>日期</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="bill : ${billList}">
+                <td th:class="${bill.type==1?'text-green':'text-red'}" th:text="${bill.type==1?'收入':'支出'}"></td>
+                <td th:text="${bill.category}"></td>
+                <td th:class="${bill.type==1?'text-green':'text-red'}" th:text="${bill.type==1?('+'+bill.money):bill.money}"></td>
+                <td th:text="${bill.remark}"></td>
+                <td th:text="${bill.billDate}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

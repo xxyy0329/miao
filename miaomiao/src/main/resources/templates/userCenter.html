@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>个人中心</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="header">
+    <span class="logo">喵喵记账本</span>
+    <div class="header-nav">
+        <a th:href="@{/index}">记账首页</a>
+        <a th:href="@{/forum}">喵喵论坛</a>
+        <a th:href="@{/calendar}">收支日历</a>
+        <a th:href="@{/logout}">退出</a>
+    </div>
+</div>
+<div class="container">
+    <div class="card full-card">
+        <h3>🐱 个人信息</h3>
+        <div class="user-info-row">
+            <span>用户名：<span th:text="${user.username}"></span></span>
+            <span>账户数量：<span th:text="${accountList.size()}"></span>个</span>
+            <span>总资产：¥<span th:text="${totalAsset}"></span></span>
+        </div>
+        <h4>💳 我的账户</h4>
+        <div class="account-list">
+            <div th:each="acc : ${accountList}" class="account-item">
+                <span th:text="${acc.accountName}"></span>
+                <span class="text-pink">余额：¥<span th:text="${acc.balance}"></span></span>
+            </div>
+        </div>
+        <h4>🐱 猫咪等级</h4>
+        <div class="level-bar">
+            <div class="level-progress"></div>
+        </div>
+        <p th:text="${level}"></p>
+        <p th:text="${tip}"></p>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,275 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+    font-family: "微软雅黑",sans-serif;
+}
+/*登录页样式*/
+.login-body{
+    background-color: #ffe6ef;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+.login-box{
+    background: #fff;
+    width: 400px;
+    padding:40px 30px;
+    border-radius: 16px;
+    box-shadow: 0 0 12px #ffd6e3;
+    text-align: center;
+}
+.cat-head{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    background:#ffe6ef;
+    margin:-80px auto 10px;
+    line-height:80px;
+    font-size:40px;
+}
+.title{
+    color:#ff79a7;
+    font-size:28px;
+}
+.sub-title{
+    color:#ff99bb;
+    margin-bottom:30px;
+}
+.form-item{
+    text-align:left;
+    margin-bottom:16px;
+}
+.form-item label{
+    display:block;
+    margin-bottom:6px;
+    color:#666;
+}
+.form-item input{
+    width:100%;
+    padding:12px 14px;
+    border:1px solid #cce0ff;
+    border-radius:10px;
+    background:#e6f0ff;
+    font-size:16px;
+}
+.login-btn{
+    width:100%;
+    padding:14px;
+    background:#ff99bb;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    margin:10px 0;
+    cursor:pointer;
+}
+.link-box{
+    margin-top:15px;
+}
+.link-box a{
+    color:#ff79a7;
+    text-decoration:none;
+}
+.err-msg{
+    color:red;
+    font-size:14px;
+    margin:6px 0;
+}
+/*通用页面头部*/
+.header{
+    background:#ff99bb;
+    padding:12px 30px;
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    color:white;
+}
+.logo{
+    font-size:18px;
+    font-weight:bold;
+}
+.header-nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 10px;
+}
+.container{
+    padding:20px 30px;
+    background:#fff9fb;
+    min-height: calc(100vh - 54px);
+}
+/*卡片通用*/
+.card{
+    background:#fff;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 1px 8px #ffdde8;
+    margin-bottom:20px;
+}
+.full-card{
+    width:100%;
+}
+.two-col{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap:20px;
+}
+/*统计卡片行*/
+.stat-row{
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap:16px;
+    margin-bottom:20px;
+}
+.stat-card{
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+}
+.stat-card.pink{background:#ffe6ef;}
+.stat-card.green{background:#e6f9e9;}
+.stat-card.yellow{background:#fff9d6;}
+.stat-card.blue{background:#e6f0ff;}
+.stat-card h3{
+    font-size:16px;
+    color:#666;
+    margin-bottom:10px;
+}
+.stat-card p{
+    font-size:22px;
+    font-weight:bold;
+}
+/*表单行*/
+.row-item{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:12px;
+    margin-bottom:12px;
+}
+input,select,textarea{
+    width:100%;
+    padding:10px;
+    border:1px solid #ffd6e3;
+    border-radius:8px;
+    margin:8px 0;
+}
+.pink-btn{
+    background:#ff99bb;
+    color:#fff;
+    border:none;
+    padding:10px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    margin-top:8px;
+}
+.orange-btn{
+    background:#ffaa44;
+    color:white;
+    border:none;
+    padding:8px 16px;
+    border-radius:6px;
+}
+/*文字颜色*/
+.text-green{color:#009944;}
+.text-red{color:#dd2222;}
+.text-pink{color:#ff6699;}
+.link-text{
+    color:#ff6699;
+    text-decoration:none;
+}
+.card-title-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+/*账单列表*/
+.bill-item{
+    display:flex;
+    justify-content:space-between;
+    padding:8px 0;
+    border-bottom:1px solid #f5e6ec;
+}
+.bill-table{
+    width:100%;
+    border-collapse: collapse;
+}
+.bill-table th,.bill-table td{
+    border:1px solid #ffe0eb;
+    padding:10px;
+    text-align:center;
+}
+/*日历样式*/
+.calendar-week{
+    display:grid;
+    grid-template-columns: repeat(7,1fr);
+    gap:6px;
+    margin-bottom:10px;
+}
+.week-item{
+    text-align:center;
+    padding:8px;
+    background:#ffe6ef;
+    border-radius:6px;
+}
+.calendar-grid{
+    display:grid;
+    grid-template-columns: repeat(7,1fr);
+    gap:6px;
+}
+.calendar-day{
+    min-height:90px;
+    border:1px solid #ffe0eb;
+    padding:6px;
+    border-radius:6px;
+}
+.active-day{
+    background:#ffe6ef;
+}
+.day-in{color:#009944;font-size:12px;}
+.day-out{color:#dd2222;font-size:12px;}
+/*论坛帖子*/
+.post-pop{
+    padding:15px;
+    border:1px solid #ffb8d0;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+.post-item{
+    border-bottom:1px solid #f5e6ec;
+    padding:15px 0;
+}
+.post-title{
+    color:#ff6699;
+    font-size:18px;
+    margin-bottom:8px;
+}
+.post-meta{
+    color:#777;
+    font-size:13px;
+    margin-bottom:8px;
+}
+/*个人中心账户*/
+.account-item{
+    display:flex;
+    justify-content:space-between;
+    padding:10px;
+    background:#fff0f6;
+    border-radius:8px;
+    margin:6px 0;
+}
+.level-bar{
+    width:100%;
+    height:10px;
+    background:#eee;
+    border-radius:5px;
+    margin:10px 0;
+}
+.level-progress{
+    width:60%;
+    height:10px;
+    background:#ff99bb;
+    border-radius:5px;
+}

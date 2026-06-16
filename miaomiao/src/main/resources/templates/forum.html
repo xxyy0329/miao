@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>喵喵论坛</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="header">
+    <span class="logo">喵喵记账本</span>
+    <div class="header-nav">
+        <a th:href="@{/index}">记账首页</a>
+        <a th:href="@{/userCenter}">个人中心</a>
+        <a th:href="@{/calendar}">收支日历</a>
+        <a th:href="@{/logout}">退出</a>
+    </div>
+</div>
+<div class="container">
+    <div class="card full-card">
+        <div class="card-title-row">
+            <h3>🐾 喵喵论坛</h3>
+            <button class="orange-btn" onclick="showPostBox()">发布新帖子</button>
+        </div>
+        <!--发帖弹窗-->
+        <div id="postBox" class="post-pop" style="display:none;">
+            <form th:action="@{/addPost}" method="post">
+                <input type="text" name="title" placeholder="帖子标题" required>
+                <textarea name="content" placeholder="输入内容"></textarea>
+                <div class="pop-btn-row">
+                    <button type="submit" class="pink-btn">发布</button>
+                    <button type="button" onclick="hidePostBox()">取消</button>
+                </div>
+            </form>
+        </div>
+        <!--帖子列表-->
+        <div class="post-list">
+            <div th:each="post : ${postList}" class="post-item">
+                <h4 class="post-title" th:text="${post.title}"></h4>
+                <p class="post-meta">
+                    作者：<span th:text="${post.userName}"></span>
+                    发布时间：<span th:text="${#dates.format(post.createTime,'yyyy-MM-dd HH:mm')}"></span>
+                    浏览：<span th:text="${post.viewCount}"></span>
+                    点赞：<span th:text="${post.likeCount}"></span>
+                </p>
+                <p class="post-content" th:text="${post.content}"></p>
+                <div class="post-btn-row">
+                    <a th:href="@{/viewPost(id=${post.id})}" class="link-text">浏览</a>
+                    <a th:href="@{/likePost(id=${post.id})}" class="link-text">点赞</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

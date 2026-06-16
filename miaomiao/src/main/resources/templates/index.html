@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>喵喵记账-首页</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="header">
+    <span class="logo">喵喵记账本</span>
+    <div class="header-nav">
+        <span>欢迎，<span th:text="${session.loginUser.username}">星星</span>！</span>
+        <a th:href="@{/userCenter}">个人中心</a>
+        <a th:href="@{/forum}">喵喵论坛</a>
+        <a th:href="@{/calendar}">收支日历</a>
+        <a th:href="@{/logout}">退出</a>
+    </div>
+</div>
+<div class="container">
+    <!--顶部统计卡片-->
+    <div class="stat-row">
+        <div class="stat-card pink">
+            <h3>本月收入</h3>
+            <p>¥<span th:text="${income}">3500.00</span></p>
+        </div>
+        <div class="stat-card green">
+            <h3>本月支出</h3>
+            <p>¥<span th:text="${out}">231.65</span></p>
+        </div>
+        <div class="stat-card yellow">
+            <h3>本月结余</h3>
+            <p>¥<span th:text="${remain}">3268.35</span></p>
+        </div>
+        <div class="stat-card blue">
+            <h3>总资产</h3>
+            <p>¥<span th:text="${totalAsset}">12764.90</span></p>
+        </div>
+    </div>
+    <div class="two-col">
+        <!--记账表单-->
+        <div class="card">
+            <h3>📝 记一笔账</h3>
+            <form th:action="@{/addBill}" method="post">
+                <div class="row-item">
+                    <div>
+                        <label>类型</label>
+                        <select name="type">
+                            <option value="1">收入</option>
+                            <option value="2">支出</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>类别</label>
+                        <select name="category">
+                            <option value="工资">工资</option>
+                            <option value="购物">购物</option>
+                            <option value="交通">交通</option>
+                            <option value="餐饮">餐饮</option>
+                            <option value="娱乐">娱乐</option>
+                            <option value="房租">房租</option>
+                            <option value="其他">其他</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row-item">
+                    <div>
+                        <label>金额(元)</label>
+                        <input type="number" step="0.01" name="money" placeholder="请输入金额" required>
+                    </div>
+                    <div>
+                        <label>账户</label>
+                        <select name="accountId">
+                            <option th:each="acc : ${accountList}" th:value="${acc.id}" th:text="${acc.accountName}"></option>
+                        </select>
+                    </div>
+                </div>
+                <label>备注</label>
+                <input type="text" name="remark" placeholder="可选：添加备注(如：早餐、打车费)">
+                <button class="pink-btn" type="submit">保存记录</button>
+            </form>
+        </div>
+        <!--添加账户-->
+        <div class="card">
+            <h3>💳 添加账户</h3>
+            <form th:action="@{/addAccount}" method="post">
+                <label>账户名称</label>
+                <input type="text" name="accountName" placeholder="如：微信、银行卡、支付宝">
+                <label>初始金额 (元)</label>
+                <input type="number" step="0.01" name="balance" value="0">
+                <button class="pink-btn" type="submit">添加账户</button>
+            </form>
+        </div>
+    </div>
+    <!--最近交易-->
+    <div class="card full-card">
+        <div class="card-title-row">
+            <h3>📁 最近交易记录</h3>
+            <a th:href="@{/billList}" class="link-text">查看全部</a>
+        </div>
+        <div class="bill-list">
+            <div th:each="bill : ${billList}" class="bill-item">
+                <div class="bill-left">
+                    <span th:class="${bill.type==1?'text-green':'text-red'}" th:text="${bill.type==1?'收入':'支出'}"></span>
+                    <span th:text="${bill.category}"></span>
+                </div>
+                <div class="bill-right">
+                    <span th:class="${bill.type==1?'text-green':'text-red'}" th:text="${bill.type==1?('+'+bill.money):bill.money}"></span>
+                    <span th:text="${bill.billDate}"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
